@@ -33,6 +33,31 @@ a{color:#D4D7DC}
 .slab{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}.slab:hover{transform:translateY(-12px) rotate(-1.5deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .silverBtn{transition:background .3s,color .3s,transform .3s}.silverBtn:hover{background:#FAFAFA;color:#0E0E0E;transform:translateY(-2px)}
 .customCursor,.customCursor *{cursor:none !important}
+/* hamburger button: hidden on desktop */
+.menuToggle{display:none;position:relative;z-index:80;width:48px;height:48px;border-radius:999px;border:1px solid rgba(212,215,220,.6);background:rgba(14,14,14,.6);flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;cursor:pointer}
+/* hamburger lines */
+.menuToggle span{display:block;width:20px;height:1.5px;background:#E9EBEE;transition:transform .3s,opacity .3s}
+/* hamburger turns into a close icon */
+.menuOpen .menuToggle span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menuOpen .menuToggle span:nth-child(2){opacity:0}
+.menuOpen .menuToggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+/* full-screen mobile menu */
+.mobileMenu{position:fixed;inset:0;z-index:70;background:#0E0E0E;display:flex;flex-direction:column;justify-content:center;gap:40px;padding:120px 20px 40px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s,transform .35s,visibility .35s}
+.menuOpen .mobileMenu{opacity:1;visibility:visible;transform:none}
+/* mobile menu links */
+.mobileLink{font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1.1;color:#FAFAFA;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12);padding:10px 0}
+.mobileLink:hover{color:#D4D7DC}
+/* mobile menu button */
+.mobileCta{align-self:flex-start;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.08em;padding:16px 36px;color:#0E0E0E;text-decoration:none;border-radius:999px}
+/* lock page scroll while menu is open */
+.menuOpen{overflow:hidden}
+/* tablet and phone header */
+@media (max-width: 900px){
+.mainNav,.headerCta{display:none !important}
+.menuToggle{display:flex}
+.siteHeader{position:relative;z-index:80;padding:20px 0 !important}
+.headerLogo{height:64px !important}
+}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
 </head>
@@ -41,19 +66,33 @@ a{color:#D4D7DC}
 <div id="cursorRing" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid #D4D7DC; border-radius: 50%; pointer-events: none; z-index: 60; mix-blend-mode: difference; transform: translate(-100px, -100px); transition: transform 0.18s ease-out"></div>
 <div id="cursorDot" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #FFFFFF; border-radius: 50%; pointer-events: none; z-index: 61; mix-blend-mode: difference; transform: translate(-100px, -100px)"></div>
 
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="mobileMenu" aria-hidden="true">
+<nav aria-label="Mobile" style="display: flex; flex-direction: column; gap: 8px">
+<a href="#" class="mobileLink">Home</a>
+<a href="#" class="mobileLink">Our Approach</a>
+<a href="#" class="mobileLink">Private Buyer Application</a>
+</nav>
+<a href="#" class="silverFill mobileCta">Apply as a Buyer</a>
+<p style="margin: 0; font-size: 14px; color: #BBBBBB">Private inquiries: <a href="#">[email address]</a></p>
+</div>
+
 <!-- 1. HERO -->
 <section style="position: relative; padding: 0 20px 0; background: #0E0E0E">
 <img src="assets/hero-bg.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,14,14,0.96) 0%, rgba(14,14,14,0.88) 40%, rgba(14,14,14,0.55) 75%, rgba(14,14,14,0.75) 100%), linear-gradient(180deg, rgba(14,14,14,0.5) 0%, transparent 30%, transparent 70%, #0E0E0E 100%)"></div>
 <div style="max-width: 1400px; margin: 0 auto; position: relative">
-<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0">
-<a href="#" aria-label="Bala Sports home" style="display: flex; align-items: center"><img src="assets/logo.jpg" alt="Bala Sports" style="display: block; height: 88px; width: auto; mix-blend-mode: lighten"></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px">
+<header class="siteHeader" style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0">
+<a href="#" aria-label="Bala Sports home" style="display: flex; align-items: center"><img src="assets/logo.jpg" alt="Bala Sports" class="headerLogo" style="display: block; height: 88px; width: auto; mix-blend-mode: lighten"></a>
+<nav class="mainNav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px">
 <a href="#" style="color: #FAFAFA; text-decoration: none">Home</a>
 <a href="#" style="color: #BBBBBB; text-decoration: none">Our Approach</a>
 <a href="#" style="color: #BBBBBB; text-decoration: none">Private Buyer Application</a>
 </nav>
-<a href="#" class="silverBtn" style="font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.08em; padding: 12px 26px; border: 1px solid #D4D7DC; color: #D4D7DC; text-decoration: none; border-radius: 999px">Apply as a Buyer</a>
+<a href="#" class="silverBtn headerCta" style="font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.08em; padding: 12px 26px; border: 1px solid #D4D7DC; color: #D4D7DC; text-decoration: none; border-radius: 999px">Apply as a Buyer</a>
+<button type="button" id="menuToggle" class="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+<span></span><span></span><span></span>
+</button>
 </header>
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 60px 0 100px">
@@ -191,7 +230,7 @@ a{color:#D4D7DC}
 <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #BBBBBB">Tell us what you are looking to acquire. Every conversation stays private.</p>
 <a href="#" class="silverBtn silverFill" style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.08em; padding: 20px 48px; color: #0E0E0E; text-decoration: none; border-radius: 999px">Apply as a Buyer</a>
 </div>
-<footer style="max-width: 1400px; margin: 140px auto 0; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #BBBBBB">
+<footer style="max-width: 1400px; margin: 140px auto 0; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 14px; color: #BBBBBB">
 <span>© 2026 Bala Sports Asset Brokerage, a division of Bala Sports LLC</span>
 <span>Private inquiries: <a href="#">[email address]</a></span>
 </footer>
@@ -200,6 +239,16 @@ a{color:#D4D7DC}
 </div>
 <script>
 (function(){
+  var toggle = document.getElementById('menuToggle'), menu = document.getElementById('mobileMenu');
+  function setMenu(open){
+    document.documentElement.classList.toggle('menuOpen', open);
+    toggle.setAttribute('aria-expanded', open); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', !open);
+  }
+  toggle.addEventListener('click', function(){ setMenu(!document.documentElement.classList.contains('menuOpen')); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 900) setMenu(false); });
   var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   var ring = document.getElementById('cursorRing'), dot = document.getElementById('cursorDot');
   document.addEventListener('mousemove', function(e){
